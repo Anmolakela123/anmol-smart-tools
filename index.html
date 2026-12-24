@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anmol Smart Tools — 3 Powerful AI Tools | Passport, Document, ID Card</title>
+<meta name="description" content="Sirf 3 powerful AI tools: AI Passport Photo (6/12/18 A4 sheet), Auto A4 Document Scanner, Auto ID Card A4 Set. One click automatic, free, file phone par hi rehti hai.">
+<meta name="theme-color" content="#0a2540">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#eef3fb;color:#0f172a}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#071a33,#0a2540 55%,#0b3a6e);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#1d6fe0,#0a2540);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #facc15;flex:none;border:2px solid #facc15}
+header .t{flex:1;min-width:0}
+header .t b{font-size:19px;display:block;line-height:1.1}
+header .t b span{color:#facc15}
+header .t small{color:#bfdbfe;font-size:12px}
+.hbtn{background:#facc15;color:#0a2540;border:0;border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:13px}
+.hbtn.wa{background:#22c55e;color:#fff;text-decoration:none}
+.hero{background:linear-gradient(160deg,#0a2540,#0b4a8f 60%,#1d6fe0);color:#fff;text-align:center;padding:22px 14px 26px}
+.hero h1{font-size:clamp(28px,7vw,46px);line-height:1.1}
+.hero h1 span{color:#facc15}
+.pill{display:inline-block;background:#fff;color:#0b4a8f;font-weight:900;border-radius:22px;padding:6px 18px;margin:12px 0 8px;font-size:clamp(15px,4vw,20px)}
+.hero p{color:#dbeafe}
+.badges{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badges span{background:#facc15;color:#0a2540;font-weight:800;border-radius:16px;padding:5px 12px;font-size:13px}
+.carousel{max-width:860px;margin:16px auto 0;overflow:hidden;border-radius:16px;position:relative;background:rgba(255,255,255,.08)}
+.track{display:flex;transition:transform .55s ease}
+.slide{min-width:100%;padding:16px 18px;font-weight:800;font-size:clamp(15px,4vw,20px);cursor:pointer}
+.slide small{display:block;font-weight:600;color:#bfdbfe;font-size:13px;margin-top:4px}
+.dots{padding:0 0 10px}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 3px;cursor:pointer}
+.dots i.on{background:#facc15}
+main{max-width:980px;margin:0 auto;padding:18px 12px 30px}
+h2.sec{text-align:center;font-size:clamp(21px,5vw,30px);margin:8px 0 16px;color:#0a2540}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;padding:22px 16px;text-align:center;cursor:pointer;box-shadow:0 6px 20px rgba(10,37,64,.12);border:3px solid transparent;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#facc15}
+.iconbox{width:104px;height:104px;margin:0 auto 12px;border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -10px 18px rgba(0,0,0,.18),inset 0 8px 14px rgba(255,255,255,.45),0 8px 16px rgba(0,0,0,.18)}
+.iconbox img{width:76px;height:76px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.iconbox .emo{font-size:56px;display:none}
+.card h3{font-size:20px;color:#0a2540;margin-bottom:6px}
+.card p{color:#475569;font-size:14px;line-height:1.45}
+.card .go{display:inline-block;margin-top:14px;background:linear-gradient(90deg,#0b4a8f,#1d6fe0);color:#fff;font-weight:900;border-radius:22px;padding:10px 22px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.trust div{background:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:800;color:#0a2540;box-shadow:0 3px 10px rgba(10,37,64,.08)}
+.trust small{display:block;color:#64748b;font-weight:600;margin-top:3px}
+.panel{display:none;background:#fff;border-radius:20px;padding:18px 14px 24px;box-shadow:0 6px 20px rgba(10,37,64,.12)}
+.panel.active{display:block}
+.back{background:#e2e8f0;border:0;border-radius:18px;padding:8px 16px;font-weight:800;cursor:pointer;margin-bottom:12px}
+.panel h2{color:#0a2540;font-size:clamp(22px,5.5vw,30px)}
+.sub{color:#475569;margin:6px 0 12px;line-height:1.5}
+.autoline{background:#fef9c3;border:2px solid #facc15;border-radius:12px;padding:10px 12px;font-weight:800;color:#713f12;margin-bottom:12px}
+.drop{border:3px dashed #1d6fe0;background:#eff6ff;border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;margin-bottom:12px}
+.drop b{font-size:18px;color:#0b4a8f;display:block}
+.drop small{color:#64748b}
+input[type=file]{display:none}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.status{min-height:24px;font-weight:800;color:#0b4a8f;margin:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:2px solid #cbd5e1;background:#fff;border-radius:20px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:15px}
+.chip.on{background:#0b4a8f;color:#fff;border-color:#0b4a8f}
+.chip .sw{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #94a3b8;vertical-align:-3px;margin-right:6px}
+canvas.preview{width:100%;height:auto;border:2px solid #cbd5e1;border-radius:12px;background:#fff;margin:10px 0}
+canvas.single{max-width:300px;display:block;margin:10px auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{flex:1;min-width:140px;border:0;border-radius:14px;padding:15px 10px;font-size:16px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0b4a8f,#1d6fe0)}
+.btn.jpg{background:linear-gradient(90deg,#15803d,#22c55e)}
+.btn.pdf{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.btn.print{background:linear-gradient(90deg,#7c2d12,#ea580c)}
+.btn:active{transform:scale(.98)}
+details.adv{margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+details.adv summary{font-weight:800;cursor:pointer;color:#334155}
+details.adv label{display:block;font-weight:700;margin:12px 0 4px;color:#334155}
+details.adv input[type=range]{width:100%}
+.privacy{color:#64748b;font-size:13px;margin-top:14px;text-align:center}
+footer{background:#071a33;color:#cbd5e1;text-align:center;padding:24px 14px;margin-top:10px}
+footer a{color:#facc15;text-decoration:none;font-weight:700;margin:0 8px}
+.social{margin:12px 0}
+.social a{display:inline-block;background:#0b3a6e;color:#fff;border-radius:20px;padding:9px 16px;margin:4px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#0a2540;color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;z-index:99;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#installBar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#0a2540;color:#fff;border-radius:16px;padding:12px 14px;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#installBar b{flex:1}
+.page p{line-height:1.65;color:#334155;margin:10px 0}
+@media(max-width:560px){header .t b{font-size:16px}.hbtn{padding:7px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div class="t"><b>Anmol <span>Smart Tools</span> 🛠️</b><small>3 Powerful AI Tools — One Click Automatic</small></div>
+  <button class="hbtn" id="installBtn" style="display:none">📲 Install</button>
+  <a class="hbtn wa" href="https://wa.me/916207120625" target="_blank" rel="noopener">💬 Support</a>
+</header>
+
+<div class="hero" id="hero">
+  <h1>Anmol <span>Smart Tools</span></h1>
+  <div class="pill">🤖 3 Powerful AI Tools — One Click Automatic</div>
+  <p>Photo choose karo, baki kaam AI automatic karega — quality mein koi compromise nahi</p>
+  <div class="badges"><span>⚡ Fast</span><span>✅ 100% Free</span><span>🔒 File Phone Par</span><span>📲 App Install</span></div>
+  <div class="carousel" id="carousel">
+    <div class="track" id="track">
+      <div class="slide" onclick="showTool('passport')">📸 AI Passport Photo — 6 / 12 / 18 A4 Sheet<small>Background auto remove, colour select, print ready</small></div>
+      <div class="slide" onclick="showTool('doc')">📄 Auto A4 Document Scanner<small>Tedha document auto seedha, quality enhance, print ready</small></div>
+      <div class="slide" onclick="showTool('id')">🪪 Auto ID Card — Aadhaar / PAN / Voter / Licence<small>A4 top par front-back set, ek click mein ready</small></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<main>
+<section id="home">
+  <h2 class="sec">⭐ Sirf 3 Powerful AI Tools</h2>
+  <div class="cards">
+    <div class="card" onclick="showTool('passport')">
+      <div class="iconbox" style="background:linear-gradient(145deg,#60a5fa,#1d4ed8)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Framed%20picture/3D/framed_picture_3d.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo">📸</span></div>
+      <h3>1. AI Passport Photo</h3>
+      <p>Photo daalo — face auto detect, AI background remove, quality enhance, colour select, A4 par 6/12/18 photo auto set.</p>
+      <span class="go">⚡ Photo Banao →</span>
+    </div>
+    <div class="card" onclick="showTool('doc')">
+      <div class="iconbox" style="background:linear-gradient(145deg,#fca5a5,#dc2626)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Memo/3D/memo_3d.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo">📄</span></div>
+      <h3>2. Auto A4 Document Scanner</h3>
+      <p>WhatsApp/Telegram wala tedha-medha document daalo — sirf document detect, extra hissa auto remove, seedha + quality enhance, full A4 print ready.</p>
+      <span class="go">⚡ Document Scan Karo →</span>
+    </div>
+    <div class="card" onclick="showTool('id')">
+      <div class="iconbox" style="background:linear-gradient(145deg,#6ee7b7,#059669)"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Identification%20card/3D/identification_card_3d.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emo">🪪</span></div>
+      <h3>3. Auto ID Card Set</h3>
+      <p>Aadhaar, PAN, Voter, Driving Licence — front-back daalo, auto detect + seedha + enhance, A4 top par set (Front Right, Back Left).</p>
+      <span class="go">⚡ ID Card Set Karo →</span>
+    </div>
+  </div>
+  <div class="trust">
+    <div>⚡ Instant Service<small>No Waiting</small></div>
+    <div>🛡️ Secure &amp; Trusted<small>File phone se bahar nahi jaati</small></div>
+    <div>🤖 AI Quality<small>Quality mein koi compromise nahi</small></div>
+    <div>👍 Easy to Use<small>Ek click mein result</small></div>
+  </div>
+</section>
+
+<!-- TOOL 1 PASSPORT -->
+<section class="panel" id="tool-passport">
+  <button class="back" onclick="goHome()">← Wapas</button>
+  <h2>📸 AI Passport Photo</h2>
+  <p class="sub">Apni original photo choose karo. Face auto detect hoga, AI background hatayega, quality enhance hogi, phir colour chunke A4 sheet par 6/12/18 photo set karke download/print karo.</p>
+  <div class="autoline">⚡ Bas photo choose karo — baki kaam automatic</div>
+  <div class="drop" onclick="document.getElementById('ppFile').click()"><b>📷 Photo Choose Karo</b><small>Camera ya Gallery se — passport size auto banega</small></div>
+  <input type="file" id="ppFile" accept="image/*">
+  <div class="status" id="ppStatus"></div>
+  <canvas id="ppSingle" class="preview single" width="700" height="900"></canvas>
+  <b>🎨 Background Colour Chuno:</b>
+  <div class="chips" id="ppColors">
+    <button class="chip on" data-color="#ffffff"><span class="sw" style="background:#ffffff"></span>Safed (White)</button>
+    <button class="chip" data-color="#d92626"><span class="sw" style="background:#d92626"></span>Laal (Red)</button>
+    <button class="chip" data-color="#2b6cb0"><span class="sw" style="background:#2b6cb0"></span>Neela (Blue)</button>
+    <button class="chip" data-color="#e2e8f0"><span class="sw" style="background:#e2e8f0"></span>Halka Grey</button>
+    <label class="chip">🎨 Apna Colour <input type="color" id="ppCustom" value="#ffffff" style="vertical-align:middle"></label>
+  </div>
+  <b>🖨️ A4 Sheet Par Kitni Photo?</b>
+  <div class="chips" id="ppCopiesChips">
+    <button class="chip" data-n="6">6 Photo (1 line)</button>
+    <button class="chip on" data-n="12">12 Photo (2 line)</button>
+    <button class="chip" data-n="18">18 Photo (3 line)</button>
+  </div>
+  <canvas id="ppSheet" class="preview" width="2480" height="3508"></canvas>
+  <div class="btns">
+    <button class="btn jpg" onclick="ppDownload('jpg')">⬇️ Sheet JPG</button>
+    <button class="btn pdf" onclick="ppDownload('pdf')">⬇️ Sheet PDF</button>
+    <button class="btn print" onclick="printPages([document.getElementById('ppSheet')])">🖨️ Print</button>
+  </div>
+  <div class="btns"><button class="btn" onclick="ppDownload('single')">⬇️ Single Passport Photo JPG</button></div>
+  <details class="adv"><summary>⚙️ Advanced Settings (manual badlav)</summary>
+    <label>Zoom <span id="ppZoomVal">100</span>%</label><input type="range" id="ppZoom" min="70" max="160" value="100">
+    <label>Photo Left-Right</label><input type="range" id="ppX" min="-50" max="50" value="0">
+    <label>Photo Upar-Neeche</label><input type="range" id="ppY" min="-50" max="50" value="0">
+  </details>
+  <p class="privacy">🔒 Photo aapke phone/browser mein hi process hoti hai, server par upload nahi hoti.</p>
+</section>
+
+<!-- TOOL 2 DOCUMENT -->
+<section class="panel" id="tool-doc">
+  <button class="back" onclick="goHome()">← Wapas</button>
+  <h2>📄 Auto A4 Document Scanner</h2>
+  <p class="sub">Marksheet, certificate ya koi bhi A4 document ki photo daalo — chahe tedhi-medhi ho. Sirf document detect hoga, extra background auto hatega, document seedha hokar quality enhance ke saath full A4 page ready milega.</p>
+  <div class="autoline">⚡ Bas document photo choose karo — scan automatic hoga</div>
+  <div class="row">
+    <div><div class="drop" onclick="document.getElementById('docFront').click()"><b>📷 Document Photo</b><small>Front / pehla page</small></div><input type="file" id="docFront" accept="image/*"></div>
+    <div><div class="drop" onclick="document.getElementById('docBack').click()"><b>📷 Dusra Page (Optional)</b><small>Back / dusra page — 2 page PDF banega</small></div><input type="file" id="docBack" accept="image/*"></div>
+  </div>
+  <div class="status" id="docStatus"></div>
+  <canvas id="docPreview" class="preview" width="900" height="500" style="display:none"></canvas>
+  <canvas id="docSheet" class="preview" width="2480" height="3508"></canvas>
+  <div class="btns">
+    <button class="btn jpg" onclick="docDownload('jpg')">⬇️ JPG Download</button>
+    <button class="btn pdf" onclick="docDownload('pdf')">⬇️ PDF Download</button>
+    <button class="btn print" onclick="docPrint()">🖨️ Print</button>
+  </div>
+  <details class="adv"><summary>⚙️ Advanced Settings (manual badlav)</summary>
+    <label>Crop Sensitivity <span id="docSensVal">40</span></label><input type="range" id="docSens" min="10" max="120" value="40">
+    <label>Kinara (Margin) <span id="docMarVal">2</span></label><input type="range" id="docMargin" min="-5" max="10" value="2">
+    <div class="btns"><button class="btn" onclick="rotateSide('doc','front')">⟳ Front Ghumao 90°</button><button class="btn" onclick="rotateSide('doc','back')">⟳ Back Ghumao 90°</button></div>
+  </details>
+  <p class="privacy">🔒 Document aapke phone/browser mein hi process hota hai, server par upload nahi hota.</p>
+</section>
+
+<!-- TOOL 3 ID CARD -->
+<section class="panel" id="tool-id">
+  <button class="back" onclick="goHome()">← Wapas</button>
+  <h2>🪪 Auto ID Card Set</h2>
+  <p class="sub">Aadhaar, PAN, Voter, Driving Licence — sab ID card chalega. Front aur Back photo daalo, card auto detect hokar seedha hoga, quality badhegi, aur A4 ke <b>top par Front Right, Back Left</b> set hokar outline ke saath ready milega.</p>
+  <div class="autoline">⚡ Bas card ki front-back photo choose karo — set automatic hoga</div>
+  <div class="row">
+    <div><div class="drop" onclick="document.getElementById('idFront').click()"><b>📷 Front Side Photo</b><small>Card ki aage wali side</small></div><input type="file" id="idFront" accept="image/*"></div>
+    <div><div class="drop" onclick="document.getElementById('idBack').click()"><b>📷 Back Side Photo</b><small>Card ki peeche wali side</small></div><input type="file" id="idBack" accept="image/*"></div>
+  </div>
+  <div class="status" id="idStatus"></div>
+  <canvas id="idPreview" class="preview" width="900" height="420" style="display:none"></canvas>
+  <canvas id="idSheet" class="preview" width="2480" height="3508"></canvas>
+  <div class="btns">
+    <button class="btn jpg" onclick="idDownload('jpg')">⬇️ JPG Download</button>
+    <button class="btn pdf" onclick="idDownload('pdf')">⬇️ PDF Download</button>
+    <button class="btn print" onclick="printPages([document.getElementById('idSheet')])">🖨️ Print</button>
+  </div>
+  <details class="adv"><summary>⚙️ Advanced Settings (manual badlav)</summary>
+    <label>Crop Sensitivity <span id="idSensVal">40</span></label><input type="range" id="idSens" min="10" max="120" value="40">
+    <label>Kinara (Margin) <span id="idMarVal">2</span></label><input type="range" id="idMargin" min="-5" max="10" value="2">
+    <div class="btns"><button class="btn" onclick="rotateSide('id','front')">⟳ Front Ghumao 90°</button><button class="btn" onclick="rotateSide('id','back')">⟳ Back Ghumao 90°</button></div>
+  </details>
+  <p class="privacy">🔒 Card photo aapke phone/browser mein hi process hoti hai, server par upload nahi hoti.</p>
+</section>
+
+<section class="panel page" id="tool-privacy">
+  <button class="back" onclick="goHome()">← Wapas</button><h2>🔒 Privacy Policy</h2>
+  <p>Anmol Smart Tools ke saare tools aapke phone/browser mein hi chalte hain. Aapki photo aur document kisi server par upload ya save nahi hote.</p>
+  <p>AI background removal ka model pehli baar internet se download hota hai aur phone mein cache ho jata hai; aapki photo phir bhi device par hi process hoti hai.</p>
+  <p>Hum koi personal data collect nahi karte. Sawal ho to WhatsApp Support button se sampark karein.</p>
+</section>
+<section class="panel page" id="tool-disclaimer">
+  <button class="back" onclick="goHome()">← Wapas</button><h2>⚠️ Disclaimer</h2>
+  <p>Ye tools "as-is" free diye jate hain. Print/download se pehle result khud check kar lein — size, photo aur document saaf hai ya nahi.</p>
+  <p>Anmol Smart Tools kisi sarkari vibhag (UIDAI, ECI, Income Tax aadi) se affiliated nahi hai. Aadhaar/PAN/Voter naam sirf card ke prakar batane ke liye hain.</p>
+  <p>Document ki sahi jaankari aur uske istemal ki zimmedari user ki hai.</p>
+</section>
+<section class="panel page" id="tool-about">
+  <button class="back" onclick="goHome()">← Wapas</button><h2>ℹ️ About Us</h2>
+  <p><b>Anmol Smart Tools</b> — cyber cafe ke sabse zyada kaam aane wale sirf 3 AI tools, ek click automatic: AI Passport Photo, Auto A4 Document Scanner aur Auto ID Card Set.</p>
+  <p>Work Smart • Save Time • Grow Faster. Made with ❤️ for You — Your Digital Partner.</p>
+</section>
+</main>
+
+<footer>
+  <div><b style="color:#fff">Anmol Smart Tools</b> | Free Tools, Always Free</div>
+  <div class="social">
+    <a href="https://wa.me/916207120625" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a href="https://whatsapp.com/channel/0029Va5tM43KwqSYrnKWs532" target="_blank" rel="noopener">📢 WhatsApp Channel</a>
+    <a href="https://www.youtube.com/@akelatechnical1" target="_blank" rel="noopener">▶️ YouTube</a>
+    <a href="https://www.instagram.com/akelatechnical" target="_blank" rel="noopener">📸 Instagram</a>
+  </div>
+  <div>
+    <a href="#privacy" onclick="showTool('privacy');return false">Privacy Policy</a>•
+    <a href="#disclaimer" onclick="showTool('disclaimer');return false">Disclaimer</a>•
+    <a href="#about" onclick="showTool('about');return false">About Us</a>
+  </div>
+  <p style="margin-top:10px">Anmol Digital Point, Main Road, Rupow Nawada, Bihar - 805106<br>Made with ❤️ for You — Your Digital Partner</p>
+</footer>
+
+<div id="installBar"><b>📲 Anmol Smart Tools app install karo</b><button class="hbtn" id="installGo">Install</button><button class="hbtn" id="installX" style="background:#334155;color:#fff">✕</button></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let toastTimer;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400)}
+function fmtSize(b){if(b<1024)return b+" B";if(b<1048576)return (b/1024).toFixed(1)+" KB";return (b/1048576).toFixed(2)+" MB"}
+function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},900)}
+function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q))}
+async function downloadCanvas(c,name,q){const b=await canvasBlob(c,"image/jpeg",q||0.95);if(b){downloadBlob(b,name);toast("✅ Download ho gaya: "+name+" ("+fmtSize(b.size)+")")}else toast("⚠️ Download nahi ho paya — phir try karo")}
+function loadImageFile(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file)})}
+function imgToCanvas(img,maxDim){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;const s=Math.min(1,maxDim/Math.max(iw,ih));const c=document.createElement("canvas");c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+let __pdfLibP=null;
+function ensurePdfLib(){if(window.PDFLib)return Promise.resolve();if(!__pdfLibP)__pdfLibP=loadScript("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js");return __pdfLibP}
+async function pagesToPdf(pages,name){
+  toast("⏳ PDF ban raha hai…");
+  try{
+    await ensurePdfLib();const {PDFDocument}=PDFLib;const pdf=await PDFDocument.create();
+    for(const pg of pages){
+      const jpg=await canvasBlob(pg,"image/jpeg",0.94);
+      const emb=await pdf.embedJpg(await jpg.arrayBuffer());
+      const page=pdf.addPage([595.28,841.89]);
+      page.drawImage(emb,{x:0,y:0,width:595.28,height:841.89});
+    }
+    const bytes=await pdf.save();
+    downloadBlob(new Blob([bytes],{type:"application/pdf"}),name);
+    toast("✅ PDF download ho gaya ("+fmtSize(bytes.length)+")");
+  }catch(e){console.warn(e);toast("⚠️ PDF nahi ban paya — internet check karke phir try karo")}
+}
+function printPages(pages){
+  const w=window.open("","_blank");if(!w){toast("⚠️ Print ke liye popup allow karo");return}
+  const imgs=pages.map(pg=>'<img src="'+pg.toDataURL("image/jpeg",0.95)+'">').join("");
+  w.document.write('<html><head><title>Print — Anmol Smart Tools</title><style>@page{size:A4;margin:0}body{margin:0}img{width:100%;display:block;page-break-after:always}</style></head><body>'+imgs+'<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
+  w.document.close();
+}
+function showTool(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  const p=$("tool-"+id);
+  if(p){$("home").style.display="none";$("hero").style.display="none";p.classList.add("active");window.scrollTo(0,0);try{history.replaceState("","",location.pathname+location.search+"#"+id)}catch(e){}}
+}
+function goHome(){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  $("home").style.display="block";$("hero").style.display="block";window.scrollTo(0,0);
+  try{history.replaceState("","",location.pathname+location.search)}catch(e){}
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.replace("#","");if(h&&$("tool-"+h))showTool(h);else if(!h)goHome()});
+/* Banner carousel */
+(function(){
+  const track=$("track"),dots=$("dots");let idx=0;const n=3;
+  for(let i=0;i<n;i++){const d=document.createElement("i");d.onclick=()=>go(i);dots.appendChild(d)}
+  function go(i){idx=(i+n)%n;track.style.transform="translateX(-"+(idx*100)+"%)";[...dots.children].forEach((d,k)=>d.classList.toggle("on",k===idx))}
+  go(0);let timer=setInterval(()=>go(idx+1),3500);
+  const car=$("carousel");
+  car.addEventListener("touchstart",e=>{car.__x=e.touches[0].clientX;clearInterval(timer)},{passive:true});
+  car.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-(car.__x||0);if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));timer=setInterval(()=>go(idx+1),3500)},{passive:true});
+})();
+/* PWA install */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").style.display="block";$("installBar").style.display="flex"});
+async function doInstall(){if(!deferredPrompt){toast("Chrome menu ⋮ → Install app / Add to Home Screen dabao");return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBar").style.display="none";$("installBtn").style.display="none"}
+$("installBtn").onclick=doInstall;$("installGo").onclick=doInstall;
+$("installX").onclick=()=>$("installBar").style.display="none";
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+function autoCropCanvas(img,sens,marginPct,depth){
+  depth=depth||0;
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const scale=Math.min(1,900/iw);
+  const w=Math.round(iw*scale),h=Math.round(ih*scale);
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+  let data;try{data=x.getImageData(0,0,w,h).data}catch(e){return fullCanvas(img)}
+  // background colour = average of 4 corners (10x10 each)
+  let br=0,bg=0,bb=0,n=0;
+  [[0,0],[w-10,0],[0,h-10],[w-10,h-10]].forEach(([cx,cy])=>{
+    for(let j=0;j<10;j++)for(let i=0;i<10;i++){const p=((cy+j)*w+(cx+i))*4;br+=data[p];bg+=data[p+1];bb+=data[p+2];n++}
+  });br/=n;bg/=n;bb/=n;
+  let minX=w,minY=h,maxX=0,maxY=0,found=false;
+  let sx=0,sy=0,sxx=0,syy=0,sxy=0,cnt=0;
+  const step=2;
+  for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){
+    const p=(j*w+i)*4;
+    const d=Math.abs(data[p]-br)+Math.abs(data[p+1]-bg)+Math.abs(data[p+2]-bb);
+    if(d>sens){found=true;if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j;
+      sx+=i;sy+=j;sxx+=i*i;syy+=j*j;sxy+=i*j;cnt++}
+  }
+  if(!found||maxX-minX<w*0.15||maxY-minY<h*0.15)return fullCanvas(img);
+  /* Card tedha hai to angle estimate (PCA) se auto straight karo */
+  if(depth===0&&cnt>200){
+    const mx=sx/cnt,my=sy/cnt;
+    const covxx=sxx/cnt-mx*mx,covyy=syy/cnt-my*my,covxy=sxy/cnt-mx*my;
+    let ang=0.5*Math.atan2(2*covxy,covxx-covyy)*180/Math.PI;
+    if(ang>45)ang-=90;if(ang<-45)ang+=90;
+    if(Math.abs(ang)>2.5&&Math.abs(ang)<40){
+      const diag=Math.ceil(Math.sqrt(iw*iw+ih*ih));
+      const rc=document.createElement("canvas");rc.width=diag;rc.height=diag;
+      const rx=rc.getContext("2d");
+      rx.fillStyle=`rgb(${br|0},${bg|0},${bb|0})`;rx.fillRect(0,0,diag,diag);
+      rx.translate(diag/2,diag/2);rx.rotate(-ang*Math.PI/180);rx.drawImage(img,-iw/2,-ih/2);
+      return autoCropCanvas(rc,sens,marginPct,1);
+    }
+  }
+  const mx2=(maxX-minX)*marginPct/100,my2=(maxY-minY)*marginPct/100;
+  minX=Math.max(0,minX-mx2);minY=Math.max(0,minY-my2);maxX=Math.min(w,maxX+mx2);maxY=Math.min(h,maxY+my2);
+  const srcX=minX/scale,srcY=minY/scale,sw=(maxX-minX)/scale,sh=(maxY-minY)/scale;
+  const out=document.createElement("canvas");out.width=Math.round(sw);out.height=Math.round(sh);
+  out.getContext("2d").drawImage(img,srcX,srcY,sw,sh,0,0,out.width,out.height);
+  return out;
+}
+
+function fullCanvas(img){const c=document.createElement("canvas");c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;c.getContext("2d").drawImage(img,0,0);return c}
+
+function _boxBlurRGB(d,w,h,r){
+  const tmp=new Float32Array(d.length),out=new Float32Array(d.length);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){let sr=0,sg=0,sb=0,n=0;
+    for(let k=-r;k<=r;k++){const xx=Math.min(w-1,Math.max(0,i+k)),p=(j*w+xx)*4;sr+=d[p];sg+=d[p+1];sb+=d[p+2];n++}
+    const p=(j*w+i)*4;tmp[p]=sr/n;tmp[p+1]=sg/n;tmp[p+2]=sb/n;}
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){let sr=0,sg=0,sb=0,n=0;
+    for(let k=-r;k<=r;k++){const yy=Math.min(h-1,Math.max(0,j+k)),p=(yy*w+i)*4;sr+=tmp[p];sg+=tmp[p+1];sb+=tmp[p+2];n++}
+    const p=(j*w+i)*4;out[p]=sr/n;out[p+1]=sg/n;out[p+2]=sb/n;}
+  return out;
+}
+function _convexHull(pts){
+  pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(pts.length<3)return pts;
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lower=[],upper=[];
+  for(const p of pts){while(lower.length>=2&&cross(lower[lower.length-2],lower[lower.length-1],p)<=0)lower.pop();lower.push(p)}
+  for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(upper.length>=2&&cross(upper[upper.length-2],upper[upper.length-1],p)<=0)upper.pop();upper.push(p)}
+  lower.pop();upper.pop();return lower.concat(upper);
+}
+function _approxQuad(hull){
+  /* Douglas-Peucker band polygon par, epsilon badha kar 4 point tak */
+  const n=hull.length;if(n<4)return null;if(n===4)return hull;
+  const distPtSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;
+    let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));
+    return Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy))};
+  const dp=(pts,eps)=>{
+    if(pts.length<=2)return pts;
+    let idx=-1,mx=0;
+    for(let i=1;i<pts.length-1;i++){const dd=distPtSeg(pts[i],pts[0],pts[pts.length-1]);if(dd>mx){mx=dd;idx=i}}
+    if(mx>eps){const l=dp(pts.slice(0,idx+1),eps),r=dp(pts.slice(idx),eps);return l.slice(0,-1).concat(r)}
+    return [pts[0],pts[pts.length-1]];
+  };
+  /* sabse door wale 2 hull point se band polygon ko 2 hisso mein todo */
+  let ai=0,bi=1,mx=-1;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dd=Math.hypot(hull[i][0]-hull[j][0],hull[i][1]-hull[j][1]);if(dd>mx){mx=dd;ai=i;bi=j}}
+  const chain1=hull.slice(ai,bi+1),chain2=hull.slice(bi).concat(hull.slice(0,ai+1));
+  let bestQ=null,bestA=0;
+  for(let eps=1;eps<500;eps*=1.22){
+    const q=dp(chain1,eps).slice(0,-1).concat(dp(chain2,eps).slice(0,-1));
+    if(q.length===4){
+      let a=0;for(let i=0;i<4;i++){const p=q[i],r=q[(i+1)%4];a+=p[0]*r[1]-r[0]*p[1]}
+      a=Math.abs(a/2);if(a>bestA){bestA=a;bestQ=q}
+    }
+    if(q.length<4)break;
+  }
+  if(bestQ)return _refineQuad(bestQ,hull);
+  /* fallback: extreme corners */
+  const by=(f,dir)=>hull.reduce((best,p)=>dir*f(p)>dir*f(best)?p:best,hull[0]);
+  const quad=[by(p=>p[0]+p[1],-1),by(p=>p[0]-p[1],1),by(p=>p[0]+p[1],1),by(p=>p[0]-p[1],-1)];
+  return new Set(quad.map(p=>p.join(","))).size===4?quad:null;
+}
+function _refineQuad(quad,hull){
+  try{
+    const q=_orderQuad(quad);const lines=[];
+    for(let e=0;e<4;e++){
+      const a=q[e],b=q[(e+1)%4];
+      const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;
+      const pts=hull.filter(p=>Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/L<7);
+      if(pts.length<4){lines.push(null);continue}
+      const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+      let sxx=0,syy=0,sxy=0;
+      pts.forEach(p=>{sxx+=(p[0]-mx)**2;syy+=(p[1]-my)**2;sxy+=(p[0]-mx)*(p[1]-my)});
+      const th=0.5*Math.atan2(2*sxy,sxx-syy);
+      lines.push({mx,my,dx:Math.cos(th),dy:Math.sin(th)});
+    }
+    const out=[];
+    for(let e=0;e<4;e++){
+      const l1=lines[(e+3)%4],l2=lines[e];
+      if(!l1||!l2){out.push(q[e]);continue}
+      const den=l1.dx*l2.dy-l1.dy*l2.dx;
+      if(Math.abs(den)<0.08){out.push(q[e]);continue}
+      const t=((l2.mx-l1.mx)*l2.dy-(l2.my-l1.my)*l2.dx)/den;
+      const pt=[l1.mx+t*l1.dx,l1.my+t*l1.dy];
+      out.push(Math.hypot(pt[0]-q[e][0],pt[1]-q[e][1])<60?pt:q[e]);
+    }
+    return out;
+  }catch(e){return quad}
+}
+function _orderQuad(q){
+  const c=[q.reduce((s,p)=>s+p[0],0)/4,q.reduce((s,p)=>s+p[1],0)/4];
+  const s=q.slice().sort((a,b)=>Math.atan2(a[1]-c[1],a[0]-c[0])-Math.atan2(b[1]-c[1],b[0]-c[0]));
+  /* atan2 sort TL se shuru nahi hota; sabse chhota x+y wala TL hai */
+  let ti=0;s.forEach((p,i)=>{if(p[0]+p[1]<s[ti][0]+s[ti][1])ti=i});
+  return [0,1,2,3].map(k=>s[(ti+k)%4]); /* TL,TR,BR,BL (clockwise) */
+}
+function _solveHomography(src,dst){
+  /* dst -> src mapping ke liye 8x8 linear system (Gaussian elimination) */
+  const A=[],b=[];
+  for(let i=0;i<4;i++){
+    const[x,y]=dst[i],[u,v]=src[i];
+    A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+    A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);
+  }
+  for(let col=0;col<8;col++){
+    let piv=col;for(let r=col+1;r<8;r++)if(Math.abs(A[r][col])>Math.abs(A[piv][col]))piv=r;
+    if(Math.abs(A[piv][col])<1e-12)return null;
+    [A[col],A[piv]]=[A[piv],A[col]];[b[col],b[piv]]=[b[piv],b[col]];
+    for(let r=0;r<8;r++){if(r===col)continue;const f=A[r][col]/A[col][col];
+      for(let k=col;k<8;k++)A[r][k]-=f*A[col][k];b[r]-=f*b[col];}
+  }
+  return A.map((row,i)=>b[i]/row[i]);
+}
+function _warpQuad(img,quad){ /* quad original image coords mein TL,TR,BR,BL */
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  let W=Math.round(Math.max(dist(quad[0],quad[1]),dist(quad[3],quad[2])));
+  let H=Math.round(Math.max(dist(quad[0],quad[3]),dist(quad[1],quad[2])));
+  const cap=2200,sc=Math.min(1,cap/Math.max(W,H));W=Math.max(50,Math.round(W*sc));H=Math.max(50,Math.round(H*sc));
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const sc2=Math.min(1,2600/Math.max(iw,ih));
+  const srcC=document.createElement("canvas");srcC.width=Math.round(iw*sc2);srcC.height=Math.round(ih*sc2);
+  const sx2=srcC.getContext("2d",{willReadFrequently:true});sx2.drawImage(img,0,0,srcC.width,srcC.height);
+  let sd;try{sd=sx2.getImageData(0,0,srcC.width,srcC.height)}catch(e){return null}
+  const q=quad.map(p=>[p[0]*sc2,p[1]*sc2]);
+  const m=_solveHomography(q,[[0,0],[W,0],[W,H],[0,H]]);
+  if(!m)return null;
+  const out=document.createElement("canvas");out.width=W;out.height=H;
+  const ox=out.getContext("2d");const od=ox.createImageData(W,H);
+  const sp=sd.data,sw=srcC.width,sh=srcC.height,op=od.data;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    const den=m[6]*i+m[7]*j+1;
+    const u=(m[0]*i+m[1]*j+m[2])/den,v=(m[3]*i+m[4]*j+m[5])/den;
+    const x0=Math.floor(u),y0=Math.floor(v),fx=u-x0,fy=v-y0;
+    const p=(j*W+i)*4;
+    for(let ch=0;ch<3;ch++){
+      let val=255;
+      if(x0>=-1&&y0>=-1&&x0<sw&&y0<sh){
+        const g=(xx,yy)=>sp[(Math.min(sh-1,Math.max(0,yy))*sw+Math.min(sw-1,Math.max(0,xx)))*4+ch];
+        val=g(x0,y0)*(1-fx)*(1-fy)+g(x0+1,y0)*fx*(1-fy)+g(x0,y0+1)*(1-fx)*fy+g(x0+1,y0+1)*fx*fy;
+      }
+      op[p+ch]=val;
+    }
+    op[p+3]=255;
+  }
+  ox.putImageData(od,0,0);
+  return out;
+}
+function scanDocumentCanvas(img,sens,marginPct){
+  try{
+    const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+    const scale=Math.min(1,900/Math.max(iw,ih));
+    const w=Math.max(50,Math.round(iw*scale)),h=Math.max(50,Math.round(ih*scale));
+    const c=document.createElement("canvas");c.width=w;c.height=h;
+    const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+    const raw=x.getImageData(0,0,w,h).data;
+    const d=_boxBlurRGB(raw,w,h,2);
+    /* local threshold: sensitivity slider (10-120, default 40) -> flood tolerance */
+    const tol=4+(sens||40)*0.08;
+    /* Edge barrier: tez kinara (document ki boundary) flood ko paar nahi karne deta,
+       warna blur ki wajah se rang dheere-dheere badalta hai aur flood document ke
+       andar ghus jata hai (real photo par yahi fail hota tha) */
+    const edgeMask=new Uint8Array(w*h);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const p=(j*w+i)*4;let m=0;
+      if(i+2<w){const q=p+8;m=Math.max(m,Math.abs(d[p]-d[q])+Math.abs(d[p+1]-d[q+1])+Math.abs(d[p+2]-d[q+2]))}
+      if(j+2<h){const q=p+w*8;m=Math.max(m,Math.abs(d[p]-d[q])+Math.abs(d[p+1]-d[q+1])+Math.abs(d[p+2]-d[q+2]))}
+      if(m>24)edgeMask[j*w+i]=1;
+    }
+    const N=w*h,bgMask=new Uint8Array(N),queue=new Int32Array(N);
+    let qh=0,qt=0;
+    const seed=i=>{if(!bgMask[i]){bgMask[i]=1;queue[qt++]=i}};
+    for(let i=0;i<w;i++){seed(i);seed((h-1)*w+i)}
+    for(let j=0;j<h;j++){seed(j*w);seed(j*w+w-1)}
+    const cdiff=(a,b)=>{const pa=a*4,pb=b*4;
+      return Math.abs(d[pa]-d[pb])+Math.abs(d[pa+1]-d[pb+1])+Math.abs(d[pa+2]-d[pb+2])};
+    while(qh<qt){
+      const cur=queue[qh++],cx=cur%w,cy=(cur/w)|0;
+      const nb=[[cx-1,cy],[cx+1,cy],[cx,cy-1],[cx,cy+1]];
+      for(const[nx,ny]of nb){
+        if(nx<0||ny<0||nx>=w||ny>=h)continue;
+        const ni=ny*w+nx;
+        if(bgMask[ni]||edgeMask[ni])continue;
+        if(cdiff(cur,ni)<tol){bgMask[ni]=1;queue[qt++]=ni}
+      }
+    }
+    /* Document ke andar ke rang-band (header strip) edge-barrier se alag ho jate
+       hain — mask ko halka dilate karke hisse jodo, warna header kat jata hai */
+    {
+      const R=2,tmpM=new Uint8Array(N);
+      for(let j=0;j<h;j++){let run=0;const row=j*w;
+        for(let i=0;i<w+R;i++){if(i<w&&!bgMask[row+i])run++;
+          if(i-R-1>=0&&!bgMask[row+i-R-1])run--;
+          if(i-R>=0&&i-R<w)tmpM[row+i-R]=run>0?1:0;}}
+      const dil=new Uint8Array(N);
+      for(let i=0;i<w;i++){let run=0;
+        for(let j=0;j<h+R;j++){if(j<h&&tmpM[j*w+i])run++;
+          if(j-R-1>=0&&tmpM[(j-R-1)*w+i])run--;
+          if(j-R>=0&&j-R<h)dil[(j-R)*w+i]=run>0?1:0;}}
+      for(let i=0;i<N;i++)bgMask[i]=dil[i]?0:1;
+    }
+    /* foreground ka sabse bada connected hissa = document */
+    const seen=new Uint8Array(N);let best=null;
+    for(let s=0;s<N;s++){
+      if(bgMask[s]||seen[s])continue;
+      let q2h=0,q2t=0;const q2=new Int32Array(N);q2[q2t++]=s;seen[s]=1;
+      const pts=[];let borderTouch=0;
+      while(q2h<q2t){
+        const cur=q2[q2h++],cx=cur%w,cy=(cur/w)|0;
+        if((cx+cy)%3===0)pts.push([cx,cy]);
+        if(cx===0||cy===0||cx===w-1||cy===h-1)borderTouch++;
+        const nb=[[cx-1,cy],[cx+1,cy],[cx,cy-1],[cx,cy+1]];
+        for(const[nx,ny]of nb){
+          if(nx<0||ny<0||nx>=w||ny>=h)continue;
+          const ni=ny*w+nx;
+          if(seen[ni]||bgMask[ni])continue;
+          seen[ni]=1;q2[q2t++]=ni;
+        }
+      }
+      const area=q2t;
+      if(!best||area>best.area)best={area,pts,borderTouch};
+    }
+    if(!best||best.area<N*0.04||best.area>N*0.97)return null;
+    const hull=_convexHull(best.pts);
+    let quad=_approxQuad(hull);
+    if(!quad)return null;
+    quad=_orderQuad(quad);
+    /* quad area sanity */
+    let qa=0;for(let i=0;i<4;i++){const a=quad[i],b=quad[(i+1)%4];qa+=a[0]*b[1]-b[0]*a[1]}
+    qa=Math.abs(qa/2);
+    if(qa<N*0.05||qa>N*0.99)return null;
+    /* margin slider: + = kinara bahar, default halka andar taaki table ki patti na aaye */
+    const cen=[quad.reduce((s,p)=>s+p[0],0)/4,quad.reduce((s,p)=>s+p[1],0)/4];
+    const f=1+((marginPct||0)-4.4)/100;
+    quad=quad.map(p=>[cen[0]+(p[0]-cen[0])*f,cen[1]+(p[1]-cen[1])*f]);
+    const quadOrig=quad.map(p=>[p[0]/scale,p[1]/scale]);
+    const warped=_warpQuad(img,quadOrig);
+    if(!warped)return null;
+    warped.__scanQuad=quadOrig;warped.__scanMethod="flood-quad-warp";
+    return warped;
+  }catch(e){console.warn("scan fail",e);return null}
+}
+function detectDocKind(cv){
+  const ov=window.__docModeOverride||"auto";
+  if(ov==="a4")return "a4";
+  if(ov==="card")return "card";
+  const r=cv.width/Math.max(1,cv.height);
+  if(r>=1.46&&r<=1.95)return "card";            // ID card ~1.58
+  if(r>=0.55&&r<=0.92)return "a4";              // A4 portrait ~0.707 (marksheet)
+  if(r>1.18&&r<1.46)return "a4";                // A4 landscape/side photo ~1.414
+  if(r>=0.46&&r<0.55)return "card";             // card side photo ~0.63 se bhi patla crop
+  return r>=1?"card":"a4";
+}
+function orientDoc(cv,kind){
+  const r=cv.width/Math.max(1,cv.height);
+  const needRotate=(kind==="card"&&r<1)||(kind==="a4"&&r>1.05);
+  if(!needRotate)return cv;
+  const out=document.createElement("canvas");out.width=cv.height;out.height=cv.width;
+  const x=out.getContext("2d");x.translate(out.width/2,out.height/2);x.rotate(Math.PI/2);
+  x.drawImage(cv,-cv.width/2,-cv.height/2);
+  return out;
+}
+function enhanceDocumentCanvas(src){
+  try{
+    const maxD=2200,sc=Math.min(1,maxD/Math.max(src.width,src.height));
+    const c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(src.width*sc));c.height=Math.max(1,Math.round(src.height*sc));
+    const x=c.getContext("2d",{willReadFrequently:true});
+    x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+    const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+    const hist=new Array(256).fill(0);let total=0;
+    for(let i=0;i<d.length;i+=16){const g=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);hist[g]++;total++}
+    let lo=0,hi=255,acc=0;
+    for(let g=0;g<256;g++){acc+=hist[g];if(acc>=total*.02){lo=g;break}}
+    acc=0;for(let g=255;g>=0;g--){acc+=hist[g];if(acc>=total*.02){hi=g;break}}
+    if(hi-lo<40){lo=Math.max(0,lo-20);hi=Math.min(255,hi+20)}
+    const range=Math.max(1,hi-lo);
+    for(let i=0;i<d.length;i+=4){
+      let r=d[i],g=d[i+1],b=d[i+2];
+      r=(r-lo)*255/range;g=(g-lo)*255/range;b=(b-lo)*255/range;
+      const lum=.299*r+.587*g+.114*b;
+      if(lum>198){const k=Math.min(1,(lum-198)/57)*.75;r+=(255-r)*k;g+=(255-g)*k;b+=(255-b)*k}
+      const avg=(r+g+b)/3,sat=1.09;
+      d[i]=Math.max(0,Math.min(255,avg+(r-avg)*sat));
+      d[i+1]=Math.max(0,Math.min(255,avg+(g-avg)*sat));
+      d[i+2]=Math.max(0,Math.min(255,avg+(b-avg)*sat));
+    }
+    x.putImageData(im,0,0);
+    if(typeof sharpen==="function")sharpen(x,c.width,c.height,.35);
+    return c;
+  }catch(e){return src}
+}
+
+function sharpen(x,w,h,amt){
+  const src=x.getImageData(0,0,w,h),out=x.createImageData(w,h);
+  const d=src.data,o=out.data,k=amt;
+  const kernel=[0,-k,0,-k,1+4*k,-k,0,-k,0];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const p=(j*w+i)*4;
+    for(let ch=0;ch<3;ch++){let v=0,ki=0;
+      for(let kj=-1;kj<=1;kj++)for(let ki2=-1;ki2<=1;ki2++){
+        const xx=Math.min(w-1,Math.max(0,i+ki2)),yy=Math.min(h-1,Math.max(0,j+kj));
+        v+=d[(yy*w+xx)*4+ch]*kernel[ki++];
+      }o[p+ch]=v;
+    }o[p+3]=255;
+  }
+  x.putImageData(out,0,0);
+}
+
+
+/* ===== AI BACKGROUND REMOVAL (automatic) ===== */
+let __aiModPromise=null;
+async function aiRemoveBgBlob(file,onProgress){
+  if(!__aiModPromise)__aiModPromise=import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
+  const mod=await __aiModPromise;
+  const remove=mod.removeBackground||mod.default;
+  let input=file;
+  try{const im=await loadImageFile(file);const t=imgToCanvas(im,1600);
+    const b=await canvasBlob(t,"image/jpeg",0.94);if(b)input=b;}catch(e){}
+  return await remove(input,{
+    model:"isnet_quint8",
+    output:{format:"image/png",quality:0.95,type:"foreground"},
+    progress:(key,cur,total)=>{if(onProgress&&total)onProgress(Math.round(cur/total*100))}
+  });
+}
+function featherAlpha(c){
+  try{const x=c.getContext("2d",{willReadFrequently:true});
+    const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+    for(let p=0;p<d.length;p+=4){const a=d[p+3];
+      if(a>0&&a<255)d[p+3]=Math.round(255*Math.pow(a/255,1.4));}
+    x.putImageData(im,0,0);}catch(e){}
+}
+/* Fast fallback: kinare ke rang se background transparent (turant preview) */
+function fastRemoveBgCanvas(img){
+  /* Border se flood-fill: kinare se judaa hua background hi hatega,
+     busy background mein bhi aadmi ke andar ka rang nahi katega */
+  const c=imgToCanvas(img,1200),x=c.getContext("2d",{willReadFrequently:true});
+  const w=c.width,h=c.height,im=x.getImageData(0,0,w,h),d=im.data;
+  const N=w*h,bg=new Uint8Array(N),q=new Int32Array(N);let qh=0,qt=0;
+  const seed=i=>{if(!bg[i]){bg[i]=1;q[qt++]=i}};
+  for(let i=0;i<w;i++){seed(i);seed((h-1)*w+i)}
+  for(let j=0;j<h;j++){seed(j*w);seed(j*w+w-1)}
+  const cdiff=(a,b)=>{const pa=a*4,pb=b*4;return Math.abs(d[pa]-d[pb])+Math.abs(d[pa+1]-d[pb+1])+Math.abs(d[pa+2]-d[pb+2])};
+  while(qh<qt){
+    const cur=q[qh++],cx=cur%w,cy=(cur/w)|0;
+    const nb=[[cx-1,cy],[cx+1,cy],[cx,cy-1],[cx,cy+1]];
+    for(const[nx,ny]of nb){
+      if(nx<0||ny<0||nx>=w||ny>=h)continue;
+      const ni=ny*w+nx;
+      if(bg[ni])continue;
+      if(cdiff(cur,ni)<26){bg[ni]=1;q[qt++]=ni}
+    }
+  }
+  for(let i=0;i<N;i++){
+    if(bg[i]){d[i*4+3]=0;continue}
+    const cx=i%w,cy=(i/w)|0;
+    if((cx>0&&bg[i-1])||(cx<w-1&&bg[i+1])||(cy>0&&bg[i-w])||(cy<h-1&&bg[i+w]))d[i*4+3]=170;
+  }
+  x.putImageData(im,0,0);
+  return c;
+}
+async function detectFace(img){
+  try{
+    if(!("FaceDetector" in window))return null;
+    const det=new FaceDetector({fastMode:true,maxDetectedFaces:1});
+    const faces=await Promise.race([det.detect(img),new Promise(r=>setTimeout(()=>r([]),3000))]);
+    if(faces&&faces.length)return faces[0].boundingBox;
+  }catch(e){}
+  return null;
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ================= TOOL 1: AI PASSPORT PHOTO ================= */
+const PP={file:null,img:null,cutout:null,face:null,color:"#ffffff",copies:12,token:0,aiDone:false};
+function ppStatus(m){$("ppStatus").textContent=m}
+function ppCropRect(srcW,srcH){
+  const ratio=35/45;
+  let cropH,cx,top;
+  if(PP.face){
+    cropH=PP.face.height/0.58;               /* sir photo ki ~58% unchai */
+    cx=PP.face.x+PP.face.width/2;
+    top=PP.face.y-cropH*0.16;                /* sir ke upar halki jagah */
+  }else{
+    cropH=srcH*0.94;cx=srcW/2;top=srcH*0.01;
+  }
+  const zoom=+$("ppZoom").value/100;
+  cropH=cropH/zoom;
+  let cropW=cropH*ratio;
+  if(cropW>srcW){cropW=srcW;cropH=cropW/ratio}
+  if(cropH>srcH){cropH=srcH;cropW=cropH*ratio}
+  let x=cx-cropW/2+(+$("ppX").value/100)*cropW*0.5;
+  let y=top+(+$("ppY").value/100)*cropH*0.5;
+  x=clamp(x,0,Math.max(0,srcW-cropW));y=clamp(y,0,Math.max(0,srcH-cropH));
+  return {x,y,w:cropW,h:cropH};
+}
+function ppRender(){
+  const single=$("ppSingle"),sx=single.getContext("2d");
+  sx.fillStyle=PP.color;sx.fillRect(0,0,single.width,single.height);
+  if(PP.cutout){
+    const src=PP.cutout,sw=src.width||src.naturalWidth,sh=src.height||src.naturalHeight;
+    /* face box original photo ke hisab se tha; cutout same size hai to seedha lagega,
+       size alag ho to scale karo */
+    let face=PP.face;
+    if(face&&PP.img&&(PP.img.naturalWidth!==sw||PP.img.naturalHeight!==sh)){
+      const k=sw/PP.img.naturalWidth;
+      face={x:face.x*k,y:face.y*k,width:face.width*k,height:face.height*k};
+    }
+    const saved=PP.face;PP.face=face;
+    const r=ppCropRect(sw,sh);PP.face=saved;
+    sx.save();
+    sx.filter="brightness(1.05) contrast(1.08) saturate(1.08)";
+    sx.imageSmoothingEnabled=true;sx.imageSmoothingQuality="high";
+    sx.drawImage(src,r.x,r.y,r.w,r.h,0,0,single.width,single.height);
+    sx.restore();
+    try{sharpen(sx,single.width,single.height,.22)}catch(e){}
+  }
+  const sheet=$("ppSheet"),x=sheet.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,sheet.width,sheet.height);
+  const cols=6,rows=Math.ceil(PP.copies/cols);
+  const pw=368,ph=473,gapX=24,gapY=32;   /* ek line mein 6 photo, A4 2480px par fit */
+  const totalW=cols*pw+(cols-1)*gapX;
+  const startX=(sheet.width-totalW)/2,startY=140;
+  let count=0;
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  for(let r2=0;r2<rows;r2++)for(let col=0;col<cols&&count<PP.copies;col++,count++){
+    const dx=startX+col*(pw+gapX),dy=startY+r2*(ph+gapY);
+    x.drawImage(single,dx,dy,pw,ph);
+    x.strokeStyle="#94a3b8";x.lineWidth=3;x.strokeRect(dx,dy,pw,ph);
+  }
+}
+$("ppFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const token=++PP.token;PP.file=f;PP.aiDone=false;
+  try{
+    ppStatus("⏳ Photo load ho rahi hai… face detect kar raha hai…");
+    PP.img=await loadImageFile(f);
+    PP.face=await detectFace(PP.img);
+    if(token!==PP.token)return;
+    PP.cutout=fastRemoveBgCanvas(PP.img);
+    ppRender();
+    ppStatus("🤖 AI background hata raha hai… pehli baar model download hoga, thoda wait karo");
+    try{
+      const blob=await aiRemoveBgBlob(f,pct=>{if(token===PP.token)ppStatus("🤖 AI background hata raha hai… "+pct+"% (pehli baar model download, phir fast)")});
+      if(token!==PP.token)return;
+      const aiImg=await loadImageFile(new File([blob],"passport-ai.png",{type:"image/png"}));
+      const c=imgToCanvas(aiImg,2000);featherAlpha(c);
+      PP.cutout=c;PP.aiDone=true;ppRender();
+      ppStatus("✅ Passport photo ready hai — colour chuno, 6/12/18 set karo, Download/Print dabao");
+      toast("✅ AI Passport Photo ready hai");
+    }catch(err){
+      console.warn(err);
+      if(token!==PP.token)return;
+      ppStatus("✅ Photo ready hai (fast mode) — AI is device par nahi chala, internet check karke dobara photo chuno to AI chalega");
+    }
+  }catch(err){console.warn(err);ppStatus("⚠️ Photo khul nahi payi — dusri photo try karo");toast("⚠️ Photo khul nahi payi")}
+});
+$("ppColors").addEventListener("click",e=>{
+  const b=e.target.closest("[data-color]");if(!b)return;
+  [...$("ppColors").querySelectorAll("[data-color]")].forEach(c=>c.classList.remove("on"));
+  b.classList.add("on");PP.color=b.dataset.color;$("ppCustom").value=PP.color;ppRender();
+});
+$("ppCustom").addEventListener("input",e=>{PP.color=e.target.value;[...$("ppColors").querySelectorAll("[data-color]")].forEach(c=>c.classList.remove("on"));ppRender()});
+$("ppCopiesChips").addEventListener("click",e=>{
+  const b=e.target.closest("[data-n]");if(!b)return;
+  [...$("ppCopiesChips").children].forEach(c=>c.classList.remove("on"));
+  b.classList.add("on");PP.copies=+b.dataset.n;ppRender();
+  toast("🖨️ A4 sheet par "+PP.copies+" photo set ho gayi");
+});
+["ppZoom","ppX","ppY"].forEach(id=>$(id).addEventListener("input",()=>{$("ppZoomVal").textContent=$("ppZoom").value;ppRender()}));
+async function ppDownload(kind){
+  if(!PP.cutout){toast("⚠️ Pehle photo choose karo");return}
+  if(kind==="pdf")await pagesToPdf([$("ppSheet")],"passport-photos-a4.pdf");
+  else if(kind==="single")await downloadCanvas($("ppSingle"),"passport-photo.jpg",0.95);
+  else await downloadCanvas($("ppSheet"),"passport-photos-a4.jpg",0.95);
+}
+ppRender();
+
+/* ================= TOOL 2 + 3: DOCUMENT / ID CARD ================= */
+function makeDocTool(prefix,kind){
+  return {prefix,kind,front:null,back:null,pages:[],scanned:[]};
+}
+const DOC=makeDocTool("doc","a4"), IDT=makeDocTool("id","card");
+function toolStatus(T,m){$(T.prefix+"Status").textContent=m}
+function scanOne(T,img){
+  const sens=+$(T.prefix+"Sens").value,mar=+$(T.prefix+"Margin").value;
+  let cropped=scanDocumentCanvas(img,sens,mar);
+  if(!cropped)cropped=autoCropCanvas(img,sens,mar);
+  let cv=orientDoc(cropped,T.kind);
+  cv=enhanceDocumentCanvas(cv);
+  return cv;
+}
+function drawPreview(T){
+  const pv=$(T.prefix+"Preview");
+  if(!T.scanned.length){pv.style.display="none";return}
+  pv.style.display="block";
+  const x=pv.getContext("2d");x.fillStyle="#e2e8f0";x.fillRect(0,0,pv.width,pv.height);
+  T.scanned.forEach((cv,i)=>{
+    const slotW=pv.width/T.scanned.length;
+    const s=Math.min((slotW-20)/cv.width,(pv.height-20)/cv.height);
+    const dw=cv.width*s,dh=cv.height*s,dx=i*slotW+(slotW-dw)/2,dy=(pv.height-dh)/2;
+    x.drawImage(cv,dx,dy,dw,dh);
+    x.strokeStyle="#0b4a8f";x.lineWidth=3;x.strokeRect(dx,dy,dw,dh);
+  });
+}
+function processDoc(T){
+  const sheet=$(T.prefix+"Sheet"),x=sheet.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,sheet.width,sheet.height);
+  T.pages=[];T.scanned=[];
+  const imgs=[T.front,T.back].filter(Boolean);
+  if(!imgs.length){drawPreview(T);return}
+  toolStatus(T,"⏳ Scan ho raha hai — document detect, seedha aur quality enhance…");
+  /* UI ko status dikhane ka mauka do, phir heavy kaam */
+  setTimeout(()=>{
+    try{
+      T.scanned=imgs.map(im=>scanOne(T,im));
+      drawPreview(T);
+      if(T.kind==="a4"){
+        T.pages=T.scanned.map(cv=>{
+          const page=document.createElement("canvas");page.width=2480;page.height=3508;
+          const px=page.getContext("2d");px.fillStyle="#fff";px.fillRect(0,0,2480,3508);
+          const m=90,s=Math.min((2480-m*2)/cv.width,(3508-m*2)/cv.height);
+          const dw=Math.round(cv.width*s),dh=Math.round(cv.height*s);
+          const dx=Math.round((2480-dw)/2),dy=Math.round((3508-dh)/2);
+          px.imageSmoothingEnabled=true;px.imageSmoothingQuality="high";
+          px.drawImage(cv,dx,dy,dw,dh);
+          px.strokeStyle="#cbd5e1";px.lineWidth=3;px.strokeRect(dx,dy,dw,dh);
+          return page;
+        });
+        x.drawImage(T.pages[0],0,0);
+        toolStatus(T,"✅ Document scan ready hai — sirf document, seedha, quality enhance, full A4 set"+(T.pages.length>1?" ("+T.pages.length+" page)":"")+". Download/Print dabao");
+      }else{
+        /* ID CARD: A4 TOP — Back LEFT, Front RIGHT, outline ke saath */
+        const idW=1011,idH=638,gap=80,startX=(sheet.width-(idW*2+gap))/2,y=150;
+        const drawCard=(cv,dx)=>{
+          const s=Math.max(idW/cv.width,idH/cv.height),sw=idW/s,sh=idH/s;
+          x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+          x.drawImage(cv,(cv.width-sw)/2,(cv.height-sh)/2,sw,sh,dx,y,idW,idH);
+          x.strokeStyle="#64748b";x.lineWidth=4;x.strokeRect(dx,y,idW,idH); /* patli outline — kaatne ke liye */
+        };
+        if(T.front&&T.back){drawCard(T.scanned[1],startX);drawCard(T.scanned[0],startX+idW+gap)}
+        else if(T.front){drawCard(T.scanned[0],startX+idW+gap)}
+        else{drawCard(T.scanned[0],startX)}
+        T.pages=[sheet];
+        toolStatus(T,"✅ ID Card ready hai — A4 top par Back Left, Front Right set, outline ke saath. Download/Print dabao");
+      }
+      toast("✅ Ready hai — Download/Print dabao");
+    }catch(err){
+      console.warn(err);
+      toolStatus(T,"⚠️ Scan nahi ho paya — saaf photo dobara choose karo, ya Advanced mein sensitivity badlo");
+      toast("⚠️ Scan nahi ho paya — dusri photo try karo");
+    }
+  },60);
+}
+function bindDocTool(T){
+  $(T.prefix+"Front").addEventListener("change",async e=>{
+    if(!e.target.files[0])return;
+    try{T.front=await loadImageFile(e.target.files[0]);processDoc(T)}
+    catch(err){toast("⚠️ Photo khul nahi payi")}
+  });
+  $(T.prefix+"Back").addEventListener("change",async e=>{
+    if(!e.target.files[0])return;
+    try{T.back=await loadImageFile(e.target.files[0]);processDoc(T)}
+    catch(err){toast("⚠️ Photo khul nahi payi")}
+  });
+  [T.prefix+"Sens",T.prefix+"Margin"].forEach(id=>$(id).addEventListener("input",()=>{
+    $(T.prefix+"SensVal").textContent=$(T.prefix+"Sens").value;
+    $(T.prefix+"MarVal").textContent=$(T.prefix+"Margin").value;
+    if(T.front||T.back)processDoc(T);
+  }));
+}
+bindDocTool(DOC);bindDocTool(IDT);
+function rotateSide(prefix,side){
+  const T=prefix==="doc"?DOC:IDT;
+  const img=side==="front"?T.front:T.back;
+  if(!img){toast("⚠️ Pehle photo choose karo");return}
+  const src=imgToCanvas(img,2400);
+  const out=document.createElement("canvas");out.width=src.height;out.height=src.width;
+  const x=out.getContext("2d");x.translate(out.width/2,out.height/2);x.rotate(Math.PI/2);
+  x.drawImage(src,-src.width/2,-src.height/2);
+  if(side==="front")T.front=out;else T.back=out;
+  processDoc(T);
+}
+async function toolDownload(T,kind,name){
+  if(!T.pages.length){toast("⚠️ Pehle photo choose karo");return}
+  if(kind==="pdf")await pagesToPdf(T.pages,name+".pdf");
+  else{
+    for(let i=0;i<T.pages.length;i++){
+      await downloadCanvas(T.pages[i],T.pages.length>1?(name+"-page"+(i+1)+".jpg"):(name+".jpg"),0.95);
+      if(i<T.pages.length-1)await new Promise(r=>setTimeout(r,500));
+    }
+  }
+}
+function docDownload(kind){toolDownload(DOC,kind,"document-a4")}
+function idDownload(kind){toolDownload(IDT,kind,"id-card-a4")}
+function docPrint(){if(!DOC.pages.length){toast("⚠️ Pehle document photo choose karo");return}printPages(DOC.pages)}
+/* Paste support: copy ki hui photo chipkao */
+document.addEventListener("paste",async e=>{
+  const item=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith("image/"));
+  if(!item)return;
+  const f=item.getAsFile();if(!f)return;
+  const active=document.querySelector(".panel.active");
+  const map={"tool-passport":"ppFile","tool-doc":"docFront","tool-id":"idFront"};
+  const target=active?map[active.id]:null;
+  if(!target)return;
+  const inp=$(target);
+  try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}));toast("📋 Photo paste ho gayi — automatic process ho raha hai")}catch(err){}
+});
+if(location.hash&&$("tool-"+location.hash.replace("#","")))showTool(location.hash.replace("#",""));
+</script>
+</body>
+</html>

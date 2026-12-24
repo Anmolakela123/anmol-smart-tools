@@ -1,0 +1,24 @@
+{
+  "name": "Anmol Smart Tools \u2014 3 Powerful AI Tools",
+  "short_name": "Anmol Smart",
+  "description": "AI Passport Photo, Auto A4 Document Scanner, Auto ID Card Set \u2014 one click automatic",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
